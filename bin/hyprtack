@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# hyprtack launcher: gtk4-layer-shell must be loaded before libwayland (documented requirement).
+# Runs from an install prefix (<prefix>/lib/hyprtack) or straight from a source checkout.
+root=$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")
+[ -d "$root/lib/hyprtack/hyprtack" ] && root=$root/lib/hyprtack
+export LD_PRELOAD=libgtk4-layer-shell.so.0${LD_PRELOAD:+:$LD_PRELOAD}
+exec /usr/bin/python3 -I -X frozen_modules=on "$root/hyprtack/main.py" "$@"
