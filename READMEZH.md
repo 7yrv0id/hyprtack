@@ -57,6 +57,15 @@ make install        # 安装到 ~/.local；系统级安装请加 PREFIX=/usr/loc
 
 截图保存在 `~/Pictures/Screenshots/YYYYmmdd-HHMMSS.png`。
 
+### 修改快捷键
+
+按键写在你从 `examples/hyprland.lua` 复制来的配置最上面。改掉引号里的内容并保存即可，Hyprland 会自动重载配置。
+
+```lua
+local key_full  = "SUPER + SHIFT + S"
+local key_quick = "Print"
+```
+
 ### 框选时
 
 | 操作 | 效果 |
@@ -83,14 +92,15 @@ make install        # 安装到 ~/.local；系统级安装请加 PREFIX=/usr/loc
 
 hyprtack 进程退出后，贴图也会消失。
 
-### 动作与设置
+### 命令与设置
 
-所有功能都通过 D-Bus 触发，可以绑定到任意按键：
+以下命令都可以绑定到按键：
 
 ```sh
-gapplication action io.github._7yrv0id.hyprtack capture "'full'"    # 或 "'quick'"
-gapplication action io.github._7yrv0id.hyprtack close-pins
-gapplication action io.github._7yrv0id.hyprtack quit
+hyprtack full         # 框选，然后贴图 / 保存 / 复制
+hyprtack quick        # 框选，松开鼠标即复制并保存
+hyprtack close-pins   # 关闭所有贴图
+hyprtack quit         # 停止后台进程
 ```
 
 环境变量（启动时读取）：

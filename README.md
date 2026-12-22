@@ -56,6 +56,16 @@ To remove it, run `make uninstall` and delete those lines.
 
 Screenshots are saved to `~/Pictures/Screenshots/YYYYmmdd-HHMMSS.png`.
 
+### Changing the keys
+
+The keys are at the top of the lines you copied from `examples/hyprland.lua`. Edit the text in quotes
+and save; Hyprland reloads its config by itself.
+
+```lua
+local key_full  = "SUPER + SHIFT + S"
+local key_quick = "Print"
+```
+
 ### While selecting
 
 | Input | Action |
@@ -82,14 +92,15 @@ Screenshots are saved to `~/Pictures/Screenshots/YYYYmmdd-HHMMSS.png`.
 
 Pins last as long as the hyprtack process does.
 
-### Actions and settings
+### Commands and settings
 
-Everything is triggered over D-Bus, so you can bind whatever you like:
+Any of these can be bound to a key:
 
 ```sh
-gapplication action io.github._7yrv0id.hyprtack capture "'full'"    # or "'quick'"
-gapplication action io.github._7yrv0id.hyprtack close-pins
-gapplication action io.github._7yrv0id.hyprtack quit
+hyprtack full         # select, then pin / save / copy
+hyprtack quick        # select; copy and save on release
+hyprtack close-pins   # close every pin
+hyprtack quit         # stop the resident process
 ```
 
 Environment variables, read when hyprtack starts:

@@ -1,9 +1,18 @@
 -- hyprtack: add this to ~/.config/hypr/hyprland.lua (Hyprland's Lua config).
 
--- Start the resident process at login. If Hyprland's PATH lacks ~/.local/bin,
--- write the full path here.
+-- Change the keys here.
+local key_full  = "SUPER + SHIFT + S"   -- select, then pin / save / copy
+local key_quick = "Print"               -- select; copy and save on release
+
+-- If Hyprland's PATH lacks ~/.local/bin, write the full path here.
+local hyprtack = "hyprtack"
+
+hl.bind(key_full, hl.dsp.exec_cmd(hyprtack .. " full"))
+hl.bind(key_quick, hl.dsp.exec_cmd(hyprtack .. " quick"))
+
+-- Start the resident process at login.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprtack")
+    hl.exec_cmd(hyprtack)
 end)
 
 -- The frozen overlay must appear instantly.
@@ -29,6 +38,3 @@ hl.window_rule({
     no_initial_focus = true,
     no_follow_mouse = true
 })
-
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("gapplication action io.github._7yrv0id.hyprtack capture \"'full'\""))
-hl.bind("Print", hl.dsp.exec_cmd("gapplication action io.github._7yrv0id.hyprtack capture \"'quick'\""))
