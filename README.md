@@ -38,14 +38,24 @@ sudo pacman -S --needed python-gobject python-cairo gtk4 gtk4-layer-shell grim w
 ```sh
 git clone https://github.com/7yrv0id/hyprtack.git
 cd hyprtack
-make install        # into ~/.local; use PREFIX=/usr/local for a system-wide install
+./install.sh
 ```
 
-Then add the contents of [`examples/hyprland.lua`](examples/hyprland.lua) to `~/.config/hypr/hyprland.lua`.
-It starts hyprtack at login, sets the window rules that pins need, and binds the two keys below.
-Log in again, or run `hyprtack &` once to start it now.
+The script asks before each change outside `~/.local`. It checks the dependencies (and offers to install
+them on Arch), installs hyprtack into `~/.local`, adds `~/.config/hypr/hyprtack.lua` with one line in
+`hyprland.lua` to load it (after a backup), and starts hyprtack.
 
-To remove it, run `make uninstall` and delete those lines.
+- **Update:** `git pull && ./install.sh`. Your key settings are kept.
+- **Uninstall:** `./install.sh --uninstall`
+
+<details>
+<summary>Manual or system-wide install</summary>
+
+Run `make install`, or `sudo make install PREFIX=/usr/local`. Then add the contents of
+[`examples/hyprland.lua`](examples/hyprland.lua) to `~/.config/hypr/hyprland.lua` and log in again.
+`make uninstall` with the same `PREFIX` removes it.
+
+</details>
 
 ## Usage
 
@@ -58,8 +68,8 @@ Screenshots are saved to `~/Pictures/Screenshots/YYYYmmdd-HHMMSS.png`.
 
 ### Changing the keys
 
-The keys are at the top of the lines you copied from `examples/hyprland.lua`. Edit the text in quotes
-and save; Hyprland reloads its config by itself.
+The keys are at the top of `~/.config/hypr/hyprtack.lua`. Edit the text in quotes and save;
+Hyprland applies it right away.
 
 ```lua
 local key_full  = "SUPER + SHIFT + S"

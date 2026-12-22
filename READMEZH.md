@@ -39,14 +39,23 @@ sudo pacman -S --needed python-gobject python-cairo gtk4 gtk4-layer-shell grim w
 ```sh
 git clone https://github.com/7yrv0id/hyprtack.git
 cd hyprtack
-make install        # 安装到 ~/.local；系统级安装请加 PREFIX=/usr/local
+./install.sh
 ```
 
-然后把 [`examples/hyprland.lua`](examples/hyprland.lua) 的内容加入 `~/.config/hypr/hyprland.lua`。
-它负责登录时启动 hyprtack、设置贴图需要的窗口规则，并绑定下面两个按键。
-重新登录即可生效，或者先执行一次 `hyprtack &` 立即启动。
+改动 `~/.local` 以外的内容前，脚本都会先询问。它会检查依赖（在 Arch 上可以代为安装），把程序装到 `~/.local`，
+添加 `~/.config/hypr/hyprtack.lua`，备份 `hyprland.lua` 后加入一行来加载它，最后启动 hyprtack。
 
-卸载时执行 `make uninstall`，再删掉这些配置。
+- **更新：** `git pull && ./install.sh`，改过的按键会保留。
+- **卸载：** `./install.sh --uninstall`
+
+<details>
+<summary>手动安装或系统级安装</summary>
+
+执行 `make install`，或 `sudo make install PREFIX=/usr/local`。然后把
+[`examples/hyprland.lua`](examples/hyprland.lua) 的内容加入 `~/.config/hypr/hyprland.lua`，再重新登录。
+卸载时用相同的 `PREFIX` 执行 `make uninstall`。
+
+</details>
 
 ## 使用
 
@@ -59,7 +68,7 @@ make install        # 安装到 ~/.local；系统级安装请加 PREFIX=/usr/loc
 
 ### 修改快捷键
 
-按键写在你从 `examples/hyprland.lua` 复制来的配置最上面。改掉引号里的内容并保存即可，Hyprland 会自动重载配置。
+按键写在 `~/.config/hypr/hyprtack.lua` 最上面。改掉引号里的内容并保存，Hyprland 会立即生效。
 
 ```lua
 local key_full  = "SUPER + SHIFT + S"

@@ -1,4 +1,5 @@
--- hyprtack: add this to ~/.config/hypr/hyprland.lua (Hyprland's Lua config).
+-- hyprtack settings for Hyprland's Lua config. install.sh copies this file to
+-- ~/.config/hypr/hyprtack.lua and loads it from hyprland.lua.
 
 -- Change the keys here.
 local key_full  = "SUPER + SHIFT + S"   -- select, then pin / save / copy

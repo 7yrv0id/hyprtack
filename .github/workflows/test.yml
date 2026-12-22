@@ -7,6 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     container: archlinux:latest
     steps:
-      - run: pacman -Syu --noconfirm git python python-gobject python-cairo gtk4 gtk4-layer-shell
+      - run: pacman -Syu --noconfirm git make python python-gobject python-cairo gtk4 gtk4-layer-shell
       - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s tests -t . -v
+      # install.sh refuses to run as root, so its tests need a normal user.
+      - run: |
+          useradd -m tester
+          chown -R tester .
+          su tester -c 'make test'
